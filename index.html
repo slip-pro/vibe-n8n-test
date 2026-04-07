@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Котики — лендинг</title>
+  <meta name="description" content="Теплый и милый лендинг про котиков: породы, советы, галерея и отзывы." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#FFF8F1;
+      --surface:#ffffff;
+      --surface-2:#FDEDE3;
+      --accent:#FF8A5B;
+      --accent-2:#F97316;
+      --accent-soft:#F9B38D;
+      --text:#2B2B2B;
+      --muted:#6B7280;
+      --border:#F1E3D7;
+      --success:#34D399;
+      --shadow: 0 12px 30px rgba(43,43,43,.08);
+      --shadow-hover: 0 18px 36px rgba(43,43,43,.12);
+      --radius: 16px;
+      --radius-sm: 12px;
+      --container: 1240px;
+      --transition: 250ms ease;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(255,138,91,.10), transparent 30%),
+        radial-gradient(circle at top right, rgba(249,179,141,.12), transparent 26%),
+        var(--bg);
+      color:var(--text);
+      line-height:1.6;
+      overflow-x:hidden;
+    }
+    img{max-width:100%; display:block}
+    a{color:inherit; text-decoration:none}
+    button, input{font:inherit}
+    .container{width:min(100% - 32px, var(--container)); margin-inline:auto}
+    .section{padding:88px 0; position:relative}
+    .section-title{
+      font-family:Poppins, sans-serif;
+      font-size:clamp(1.8rem, 3vw, 2.5rem);
+      line-height:1.15;
+      margin:0 0 14px;
+      letter-spacing:-.03em;
+    }
+    .section-lead{margin:0 0 32px; color:var(--muted); max-width:720px; font-size:1.05rem}
+    .eyebrow{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:8px 14px; border-radius:999px;
+      background:var(--surface-2); color:#b4552d; font-weight:700; font-size:.9rem;
+      margin-bottom:16px;
+    }
+    .eyebrow::before{content:"🐾"}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      min-height:48px; padding:12px 20px; border-radius:12px;
+      border:1px solid transparent; cursor:pointer; transition:all var(--transition);
+      font-weight:700; box-shadow:none;
+    }
+    .btn-primary{background:var(--accent); color:#fff}
+    .btn-primary:hover,.btn-primary:focus-visible{background:var(--accent-2); transform:translateY(-1px); box-shadow:var(--shadow)}
+    .btn-secondary{background:transparent; color:var(--accent); border-color:var(--accent)}
+    .btn-secondary:hover,.btn-secondary:focus-visible{background:#FDEDE3; transform:translateY(-1px)}
+    .btn-white{background:#fff; color:var(--text)}
+    .btn-white:hover,.btn-white:focus-visible{transform:translateY(-1px); box-shadow:var(--shadow)}
+    .card{
+      background:rgba(255,255,255,.92);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      transition:transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+    .card:hover{transform:translateY(-4px); box-shadow:var(--shadow-hover); border-color:#edd6c7}
+    header{
+      position:sticky; top:0; z-index:1000;
+      backdrop-filter:blur(14px);
+      background:rgba(255,248,241,.78);
+      border-bottom:1px solid rgba(241,227,215,.7);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between; gap:20px;
+      min-height:76px;
+    }
+    .brand{display:flex; align-items:center; gap:10px; font-family:Poppins,sans-serif; font-weight:800}
+    .brand-mark{
+      width:40px; height:40px; border-radius:14px; display:grid; place-items:center;
+      background:linear-gradient(135deg, #ffb08f, var(--accent)); color:#fff; box-shadow:var(--shadow)
+    }
+    .nav-links{display:flex; align-items:center; gap:26px}
+    .nav-links a{color:var(--muted); font-weight:600; transition:color var(--transition)}
+    .nav-links a:hover,.nav-links a:focus-visible,.nav-links a.active{color:var(--accent)}
+    .nav-cta{display:flex; align-items:center; gap:12px}
+    .burger{
+      display:none; width:46px; height:46px; border-radius:12px; border:1px solid var(--border);
+      background:var(--surface); cursor:pointer;
+    }
+    .burger span{display:block; width:20px; height:2px; background:var(--text); margin:0 auto; position:relative}
+    .burger span::before,.burger span::after{
+      content:""; position:absolute; left:0; width:20px; height:2px; background:var(--text)
+    }
+    .burger span::before{top:-6px}
+    .burger span::after{top:6px}
+    .mobile-menu{
+      display:none; padding:0 0 20px;
+    }
+    .mobile-menu.open{display:block}
+    .mobile-menu a,.mobile-menu button{
+      width:100%; justify-content:flex-start; margin-top:10px
+    }
+
+    .hero{
+      padding:56px 0 88px;
+    }
+    .hero-grid{
+      display:grid; grid-template-columns:1.05fr .95fr; gap:42px; align-items:center;
+    }
+    .hero h1{
+      font-family:Poppins,sans-serif;
+      font-size:clamp(2.3rem, 6vw, 4rem);
+      line-height:1.02; margin:0 0 18px; letter-spacing:-.04em;
+    }
+    .hero p{margin:0 0 28px; color:var(--muted); font-size:1.08rem; max-width:620px}
+    .hero-actions{display:flex; gap:14px; flex-wrap:wrap}
+    .hero-card{
+      position:relative; padding:18px; overflow:hidden;
+      background:linear-gradient(180deg, rgba(255,255,255,.95), rgba(255,255,255,.82));
+    }
+    .hero-image{
+      aspect-ratio: 4/4.3; border-radius:22px; overflow:hidden; position:relative;
+      background:linear-gradient(135deg, #ffd8c5, #fff);
+    }
+    .hero-image img{
+      width:100%; height:100%; object-fit:cover; transform:scale(1.02);
+      animation:float 6s ease-in-out infinite;
+    }
+    .floating-badge{
+      position:absolute; left:18px; bottom:18px;
+      padding:12px 14px; border-radius:16px; background:rgba(255,255,255,.92);
+      box-shadow:var(--shadow); display:flex; align-items:center; gap:10px;
+      font-weight:700;
+    }
+    .floating-badge .dot{width:10px; height:10px; border-radius:50%; background:var(--success); box-shadow:0 0 0 5px rgba(52,211,153,.16)}
+    .decor{
+      position:absolute; inset:auto; pointer-events:none; opacity:.75;
+      animation:drift 10s ease-in-out infinite;
+    }
+    .decor.one{top:10%; right:-8px; font-size:28px}
+    .decor.two{bottom:15%; right:10%; font-size:22px; animation-duration:12s}
+
+    .grid-4{display:grid; grid-template-columns:repeat(4,1fr); gap:20px}
+    .mini-card{padding:22px}
+    .mini-card .icon{
+      width:52px; height:52px; border-radius:16px; display:grid; place-items:center;
+      background:var(--surface-2); font-size:1.35rem; margin-bottom:14px
+    }
+    .mini-card h3{margin:0 0 8px; font-size:1.1rem}
+    .mini-card p{margin:0; color:var(--muted); font-size:.98rem}
+
+    .catalog-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px}
+    .cat-card{overflow:hidden}
+    .cat-card__img{aspect-ratio: 4/3; overflow:hidden}
+    .cat-card__img img{width:100%; height:100%; object-fit:cover; transition:transform var(--transition)}
+    .cat-card:hover .cat-card__img img{transform:scale(1.05)}
+    .cat-card__body{padding:20px}
+    .chip{
+      display:inline-flex; padding:6px 10px; border-radius:999px;
+      background:var(--surface-2); color:#b4552d; font-weight:700; font-size:.82rem; margin-bottom:10px
+    }
+    .cat-card h3{margin:0 0 8px}
+    .cat-card p{margin:0 0 16px; color:var(--muted)}
+    .cat-card .btn{width:100%}
+
+    .tips{
+      display:grid; grid-template-columns:1fr 1fr; gap:24px; align-items:start
+    }
+    .tips-list{display:grid; gap:16px}
+    .tip{
+      display:flex; gap:16px; padding:18px 20px; align-items:flex-start
+    }
+    .tip .icon{
+      flex:0 0 46px; width:46px; height:46px; border-radius:14px; display:grid; place-items:center;
+      background:var(--surface-2); font-size:1.2rem
+    }
+    .tip h3{margin:0 0 6px; font-size:1.05rem}
+    .tip p{margin:0; color:var(--muted)}
+    .tips-panel{
+      padding:24px; background:linear-gradient(180deg, rgba(255,255,255,.96), rgba(253,237,227,.76))
+    }
+    .tips-panel ul{margin:0; padding-left:18px; display:grid; gap:12px}
+    .tips-panel li{color:var(--text)}
+
+    .gallery-grid{
+      display:grid; grid-template-columns:repeat(3,1fr); gap:16px;
+      grid-auto-rows: 190px;
+    }
+    .gallery-item{
+      position:relative; overflow:hidden; border-radius:18px; cursor:pointer;
+      background:#f4e4d9;
+    }
+    .gallery-item img{width:100%; height:100%; object-fit:cover; transition:transform var(--transition), filter var(--transition)}
+    .gallery-item:hover img{transform:scale(1.05); filter:saturate(1.05)}
+    .gallery-item.big{grid-row:span 2}
+    .gallery-overlay{
+      position:absolute; inset:0; display:flex; align-items:flex-end; padding:16px;
+      background:linear-gradient(180deg, transparent 40%, rgba(0,0,0,.45));
+      color:#fff; opacity:0; transition:opacity var(--transition)
+    }
+    .gallery-item:hover .gallery-overlay{opacity:1}
+
+    .reviews-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px}
+    .review{padding:22px}
+    .review-head{display:flex; align-items:center; gap:14px; margin-bottom:14px}
+    .avatar{
+      width:52px; height:52px; border-radius:50%; overflow:hidden; flex:0 0 auto;
+      background:var(--surface-2)
+    }
+    .avatar img{width:100%; height:100%; object-fit:cover}
+    .review h3{margin:0; font-size:1.02rem}
+    .stars{color:#f59e0b; letter-spacing:2px; font-size:1rem}
+    .review p{margin:0; color:var(--muted)}
+
+    .cta{
+      background:linear-gradient(135deg, #ff8a5b, #ffb08f);
+      color:#fff; border-radius:28px; overflow:hidden;
+      box-shadow:0 20px 50px rgba(255,138,91,.28);
+    }
+    .cta-inner{
+      padding:42px; display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap
+    }
+    .cta h2{margin:0 0 10px; font-family:Poppins,sans-serif; font-size:clamp(1.8rem, 3vw, 2.6rem); line-height:1.08}
+    .cta p{margin:0; max-width:700px; opacity:.95}
+    .cta .btn{background:#fff; color:#b4552d}
+    .cta .btn:hover,.cta .btn:focus-visible{transform:translateY(-1px)}
+
+    footer{
+      padding:34px 0 46px;
+      border-top:1px solid rgba(241,227,215,.8);
+      margin-top:20px;
+    }
+    .footer-grid{
+      display:grid; grid-template-columns:1.1fr .9fr .9fr; gap:24px; align-items:start
+    }
+    .footer-col h3{margin:0 0 12px; font-size:1rem}
+    .footer-col p,.footer-col a{color:var(--muted)}
+    .footer-links{display:grid; gap:10px}
+    .social{display:flex; gap:10px; flex-wrap:wrap}
+    .social a{
+      width:40px; height:40px; border-radius:12px; display:grid; place-items:center;
+      background:var(--surface); border:1px solid var(--border)
+    }
+
+    .reveal{opacity:0; transform:translateY(12px); transition:opacity 600ms ease, transform 600ms ease}
+    .reveal.visible{opacity:1; transform:none}
+    .modal{
+      position:fixed; inset:0; background:rgba(18,18,18,.72);
+      display:none; align-items:center; justify-content:center; padding:20px; z-index:2000;
+    }
+    .modal.open{display:flex}
+    .modal-dialog{
+      width:min(920px, 100%); background:#fff; border-radius:24px; overflow:hidden; box-shadow:0 30px 80px rgba(0,0,0,.35)
+    }
+    .modal-content{display:grid; grid-template-columns:1.2fr .8fr}
+    .modal-content img{width:100%; height:100%; object-fit:cover; min-height:360px}
+    .modal-body{padding:24px}
+    .close{
+      position:absolute; top:18px; right:18px; width:44px; height:44px; border-radius:50%;
+      border:none; background:#fff; cursor:pointer; font-size:1.2rem
+    }
+    @keyframes float{50%{transform:translateY(-8px) scale(1.02)}}
+    @keyframes drift{50%{transform:translateY(-10px) rotate(4deg)}}
+    @media (max-width: 980px){
+      .hero-grid,.tips,.footer-grid,.modal-content{grid-template-columns:1fr}
+      .grid-4,.catalog-grid,.reviews-grid{grid-template-columns:repeat(2,1fr)}
+      .gallery-grid{grid-template-columns:repeat(2,1fr)}
+      .gallery-item.big{grid-row:span 1}
+      .nav-links,.nav-cta{display:none}
+      .burger{display:inline-grid; place-items:center}
+    }
+    @media (max-width: 640px){
+      .section{padding:68px 0}
+      .hero{padding-top:28px}
+      .grid-4,.catalog-grid,.reviews-grid,.gallery-grid{grid-template-columns:1fr}
+      .hero-actions,.cta-inner{flex-direction:column; align-items:stretch}
+      .btn{width:100%}
+      .container{width:min(100% - 24px, var(--container))}
+      .cta-inner,.review,.mini-card,.cat-card__body,.tip,.tips-panel,.modal-body{padding-left:18px; padding-right:18px}
+      .mobile-menu{display:none}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="nav" aria-label="Основная навигация">
+        <a class="brand" href="#top" aria-label="Котики, на главную">
+          <span class="brand-mark">🐾</span>
+          <span>Котики</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Меню">
+          <a href="#about">О нас</a>
+          <a href="#breeds">Породы</a>
+          <a href="#tips">Советы</a>
+          <a href="#gallery">Галерея</a>
+          <a href="#reviews">Контакты</a>
+        </nav>
+
+        <div class="nav-cta">
+          <a class="btn btn-secondary" href="#gallery">Смотреть котиков</a>
+          <a class="btn btn-primary" href="#cta">Подписаться</a>
+        </div>
+
+        <button class="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu" id="burger">
+          <span></span>
+        </button>
+      </div>
+      <div class="mobile-menu" id="mobileMenu">
+        <a class="btn btn-secondary" href="#about">О нас</a>
+        <a class="btn btn-secondary" href="#breeds">Породы</a>
+        <a class="btn btn-secondary" href="#tips">Советы</a>
+        <a class="btn btn-secondary" href="#gallery">Галерея</a>
+        <a class="btn btn-secondary" href="#reviews">Отзывы</a>
+        <a class="btn btn-primary" href="#cta">Подписаться</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <span class="eyebrow">Лендинг про пушистое счастье</span>
+          <h1>Котики, которые делают день лучше</h1>
+          <p>Уют, нежность и немного пушистого хаоса — всё, что нужно для хорошего настроения. Смотрите котиков, узнавайте про породы и забирайте порцию мурчания на каждый день.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#gallery">Смотреть котиков</a>
+            <a class="btn btn-secondary" href="#about">Узнать больше</a>
+          </div>
+        </div>
+
+        <div class="hero-card card reveal" aria-label="Главное изображение котика">
+          <div class="hero-image">
+            <img src="https://placehold.co/800x900?text=Cat+Hero" alt="Рыжий котик на мягком фоне" />
+          </div>
+          <div class="floating-badge"><span class="dot"></span>100% мур-мур вайб</div>
+          <div class="decor one">✨</div>
+          <div class="decor two">🐱</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <span class="eyebrow reveal">Почему котики</span>
+        <h2 class="section-title reveal">Потому что они умеют делать жизнь уютнее</h2>
+        <p class="section-lead reveal">Несколько простых причин, почему котики — это не просто мило, а еще и полезно для настроения.</p>
+        <div class="grid-4">
+          <article class="card mini-card reveal">
+            <div class="icon">😌</div>
+            <h3>Снимают стресс</h3>
+            <p>Пара минут рядом с котиком — и мир уже не кажется таким громким.</p>
+          </article>
+          <article class="card mini-card reveal">
+            <div class="icon">💛</div>
+            <h3>Поднимают настроение</h3>
+            <p>Их смешные привычки и мягкие лапки работают лучше любого антидепрессанта.</p>
+          </article>
+          <article class="card mini-card reveal">
+            <div class="icon">🏡</div>
+            <h3>Создают уют</h3>
+            <p>Котик в доме — это плед, чай и чувство, что все на своих местах.</p>
+          </article>
+          <article class="card mini-card reveal">
+            <div class="icon">🐾</div>
+            <h3>Всегда рядом</h3>
+            <p>Они могут молчать, но присутствие котика говорит само за себя.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="breeds">
+      <div class="container">
+        <span class="eyebrow reveal">Популярные котики</span>
+        <h2 class="section-title reveal">Наши любимые пушистые звезды</h2>
+        <p class="section-lead reveal">Небольшая подборка котиков с разным характером — игривые, ленивые и очень нежные.</p>
+        <div class="catalog-grid">
+          <article class="card cat-card reveal">
+            <div class="cat-card__img"><img src="https://placehold.co/600x450?text=Murzik" alt="Котик Мурзик" /></div>
+            <div class="cat-card__body">
+              <span class="chip">ленивый</span>
+              <h3>Мурзик</h3>
+              <p>Любит лежать на солнце и делать вид, что он занят важными делами.</p>
+              <a class="btn btn-secondary" href="#cta">Подробнее</a>
+            </div>
+          </article>
+          <article class="card cat-card reveal">
+            <div class="cat-card__img"><img src="https://placehold.co/600x450?text=Pushok" alt="Котик Пушок" /></div>
+            <div class="cat-card__body">
+              <span class="chip">нежный</span>
+              <h3>Пушок</h3>
+              <p>Очень ласковый и всегда готов к объятиям и вечерним мурчалкам.</p>
+              <a class="btn btn-secondary" href="#cta">Подробнее</a>
+            </div>
+          </article>
+          <article class="card cat-card reveal">
+            <div class="cat-card__img"><img src="https://placehold.co/600x450?text=Snezhok" alt="Котик Снежок" /></div>
+            <div class="cat-card__body">
+              <span class="chip">игривый</span>
+              <h3>Снежок</h3>
+              <p>Обожает игрушки, коробки и внезапные атаки на невидимого врага.</p>
+              <a class="btn btn-secondary" href="#cta">Подробнее</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="tips">
+      <div class="container">
+        <span class="eyebrow reveal">Советы по уходу</span>
+        <h2 class="section-title reveal">Как сделать котика счастливым</h2>
+        <p class="section-lead reveal">Несколько простых правил, которые помогают котику быть довольным, а дому — еще уютнее.</p>
+        <div class="tips">
+          <div class="tips-list">
+            <article class="card tip reveal">
+              <div class="icon">🥣</div>
+              <div><h3>Питание</h3><p>Выбирайте качественный корм и следите за режимом — котики любят стабильность.</p></div>
+            </article>
+            <article class="card tip reveal">
+              <div class="icon">🧼</div>
+              <div><h3>Уход за шерстью</h3><p>Регулярное вычесывание помогает сохранять шерсть мягкой и уменьшает линьку.</p></div>
+            </article>
+            <article class="card tip reveal">
+              <div class="icon">🎾</div>
+              <div><h3>Игры и активность</h3><p>Игрушки, удочки и коробки — лучший способ держать котика в тонусе.</p></div>
+            </article>
+            <article class="card tip reveal">
+              <div class="icon">🧻</div>
+              <div><h3>Лоток и гигиена</h3><p>Чистый лоток — это must-have для котика и его человека.</p></div>
+            </article>
+          </div>
+          <aside class="card tips-panel reveal">
+            <h3 style="margin-top:0">Короткий чек-лист</h3>
+            <ul>
+              <li>Свежая вода каждый день</li>
+              <li>Место для сна и уединения</li>
+              <li>Ежедневные игры хотя бы 10–15 минут</li>
+              <li>Регулярные визиты к ветеринару</li>
+              <li>Любовь, терпение и запас вкусняшек</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="gallery">
+      <div class="container">
+        <span class="eyebrow reveal">Галерея</span>
+        <h2 class="section-title reveal">Фото, которые хочется сохранить</h2>
+        <p class="section-lead reveal">Нажмите на любое фото, чтобы посмотреть котика крупнее.</p>
+        <div class="gallery-grid">
+          <figure class="gallery-item big reveal" data-title="Рыжий котик" data-src="https://placehold.co/900x1200?text=Cat+1">
+            <img src="https://placehold.co/900x1200?text=Cat+1" alt="Рыжий котик крупным планом" />
+            <div class="gallery-overlay">🔍 Смотреть</div>
+          </figure>
+          <figure class="gallery-item reveal" data-title="Милый котик" data-src="https://placehold.co/800x600?text=Cat+2">
+            <img src="https://placehold.co/800x600?text=Cat+2" alt="Милый котик на светлом фоне" />
+            <div class="gallery-overlay">🔍 Смотреть</div>
+          </figure>
+          <figure class="gallery-item reveal" data-title="Пушистый соня" data-src="https://placehold.co/800x600?text=Cat+3">
+            <img src="https://placehold.co/800x600?text=Cat+3" alt="Пушистый котик спит" />
+            <div class="gallery-overlay">🔍 Смотреть</div>
+          </figure>
+          <figure class="gallery-item reveal" data-title="Любопытный котик" data-src="https://placehold.co/800x600?text=Cat+4">
+            <img src="https://placehold.co/800x600?text=Cat+4" alt="Любопытный котик смотрит в камеру" />
+            <div class="gallery-overlay">🔍 Смотреть</div>
+          </figure>
+          <figure class="gallery-item big reveal" data-title="Солнечный котик" data-src="https://placehold.co/900x1200?text=Cat+5">
+            <img src="https://placehold.co/900x1200?text=Cat+5" alt="Котик отдыхает на солнце" />
+            <div class="gallery-overlay">🔍 Смотреть</div>
+          </figure>
+          <figure class="gallery-item reveal" data-title="Лапки в кадре" data-src="https://placehold.co/800x600?text=Cat+6">
+            <img src="https://placehold.co/800x600?text=Cat+6" alt="Котик показывает лапки" />
+            <div class="gallery-overlay">🔍 Смотреть</div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="reviews">
+      <div class="container">
+        <span class="eyebrow reveal">Что говорят люди</span>
+        <h2 class="section-title reveal">Отзывы тех, кто уже влюбился</h2>
+        <p class="section-lead reveal">Пара добрых слов от людей, которым котики улучшили каждый день.</p>
+        <div class="reviews-grid">
+          <article class="card review reveal">
+            <div class="review-head">
+              <div class="avatar"><img src="https://placehold.co/100x100?text=A" alt="Аватар Анны" /></div>
+              <div>
+                <h3>Анна</h3>
+                <div class="stars" aria-label="5 из 5">★★★★★</div>
+              </div>
+            </div>
+            <p>После просмотра этого лендинга срочно захотелось плед, чай и одного очень пушистого кота.</p>
+          </article>
+          <article class="card review reveal">
+            <div class="review-head">
+              <div class="avatar"><img src="https://placehold.co/100x100?text=I" alt="Аватар Ильи" /></div>
+              <div>
+                <h3>Илья</h3>
+                <div class="stars" aria-label="5 из 5">★★★★★</div>
+              </div>
+            </div>
+            <p>Котики здесь настолько милые, что я на минуту перестал думать о дедлайнах. Магия!</p>
+          </article>
+          <article class="card review reveal">
+            <div class="review-head">
+              <div class="avatar"><img src="https://placehold.co/100x100?text=M" alt="Аватар Марии" /></div>
+              <div>
+                <h3>Мария</h3>
+                <div class="stars" aria-label="5 из 5">★★★★★</div>
+              </div>
+            </div>
+            <p>Очень теплый дизайн. Кажется, экран прямо мурчит. Хочу такой сайт себе и кота в офис.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="cta">
+      <div class="container">
+        <div class="cta reveal">
+          <div class="cta-inner">
+            <div>
+              <h2>Готовы добавить котика в жизнь?</h2>
+              <p>Подпишитесь на котиков, чтобы получать еще больше уюта, улыбок и пушистых историй.</p>
+            </div>
+            <a class="btn btn-white" href="mailto:hello@cats.example">Связаться</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="#top"><span class="brand-mark">🐾</span><span>Котики</span></a>
+        <p style="margin:12px 0 0">Теплый лендинг про котиков, их милые привычки и уют, который они приносят в дом.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Навигация</h3>
+        <div class="footer-links">
+          <a href="#about">О нас</a>
+          <a href="#breeds">Породы</a>
+          <a href="#tips">Советы</a>
+          <a href="#gallery">Галерея</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h3>Соцсети</h3>
+        <div class="social" aria-label="Социальные сети">
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="Telegram">TG</a>
+          <a href="#" aria-label="VK">VK</a>
+        </div>
+        <p style="margin:16px 0 0">hello@cats.example<br>+7 (999) 123-45-67</p>
+      </div>
+    </div>
+    <div class="container" style="margin-top:20px; color:var(--muted); font-size:.95rem;">© 2026 Котики. Все права защищены.</div>
+  </footer>
+
+  <div class="modal" id="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Просмотр изображения">
+    <button class="close" id="closeModal" aria-label="Закрыть окно">×</button>
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <img id="modalImg" src="" alt="" />
+        <div class="modal-body">
+          <span class="eyebrow">Галерея котиков</span>
+          <h3 id="modalTitle" style="margin-top:0">Котик</h3>
+          <p id="modalText" style="color:var(--muted)">Большой и очень милый котик для поднятия настроения.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const burger = document.getElementById('burger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    burger?.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('open');
+      burger.setAttribute('aria-expanded', String(open));
+    });
+    mobileMenu?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      burger.setAttribute('aria-expanded', 'false');
+    }));
+
+    const revealEls = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => io.observe(el));
+
+    const modal = document.getElementById('modal');
+    const modalImg = document.getElementById('modalImg');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalText = document.getElementById('modalText');
+    document.querySelectorAll('.gallery-item').forEach(item => {
+      item.addEventListener('click', () => {
+        const img = item.querySelector('img');
+        modalImg.src = item.dataset.src || img.src;
+        modalImg.alt = img.alt;
+        modalTitle.textContent = item.dataset.title || 'Котик';
+        modalText.textContent = 'Большой и очень милый котик для поднятия настроения.';
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+      });
+    });
+    const closeModal = () => {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+    };
+    document.getElementById('closeModal').addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+  </script>
+</body>
+</html>
